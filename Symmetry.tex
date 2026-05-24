@@ -3,7 +3,7 @@
 \usepackage{amsmath, amsthm, amssymb, cases}
 \usepackage[all]{xy}
 \def\objectstyle{\displaystyle}
-\usepackage[unicode, bookmarks=true,colorlinks=true]{hyperref}
+\usepackage[unicode, bookmarks=false,colorlinks=true]{hyperref}
 % \setminchofont{ipaexm.ttf}
 % \setgothicfont{ipaexg.ttf}
 \usepackage[truedimen,margin=30truemm]{geometry}
@@ -39,9 +39,11 @@ Manabu WATANABE}
 \begin{document}
 \sffamily
 
+\hypersetup{pageanchor=false}
 \maketitle
 
 \tableofcontents
+\hypersetup{pageanchor=true}
 \newpage
 
 \chapter{序文}

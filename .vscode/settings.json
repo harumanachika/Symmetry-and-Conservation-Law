@@ -1,0 +1,23 @@
+{
+  "latex-workshop.linting.chktex.enabled": true,
+  "latex-workshop.linting.chktex.exec.args": [
+    "--globalrc=0",
+    "-I0",
+    "-l",
+    ".chktexrc",
+    "-n",
+    "2",
+    "-n",
+    "8",
+    "-n",
+    "13",
+    "-n",
+    "24",
+    "-n",
+    "30",
+    "-n",
+    "36",
+    "-q",
+    "%DOC%"
+  ]
+}

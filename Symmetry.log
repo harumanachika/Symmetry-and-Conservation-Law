@@ -1,9 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.21)  24 MAY 2026 23:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.21)  25 MAY 2026 20:30
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**Symmetry.tex
-(./Symmetry.tex
+**C:/Users/harum/GitHub/Symmetry-and-Conservation-Law-of-PDF/Symmetry.tex
+(c:/Users/harum/GitHub/Symmetry-and-Conservation-Law-of-PDF/Symmetry.tex
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
 (c:/texlive/2024/texmf-dist/tex/latex/base/report.cls
@@ -976,26 +977,23 @@ m/n/10.95 (3.5.4)\C70/gt/m/n/10.95 K
 
 
 [34]
-Missing character: There is no ^^N in font ipxg-r-ufe!
-
 
 [35
 
-{c:/texlive/2024/texmf-dist/fonts/enc/dvips/ipaex-type1/ipxt1-u84.enc}]
-(./Symmetry.aux)
+] (./Symmetry.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 17951 strings out of 473201
- 262528 string characters out of 5720299
- 709754 words of memory out of 5000000
- 40044 multiletter control sequences out of 15000+600000
- 648406 words of font info for 382 fonts, out of 8000000 for 9000
+ 17901 strings out of 473201
+ 262080 string characters out of 5720299
+ 709695 words of memory out of 5000000
+ 40001 multiletter control sequences out of 15000+600000
+ 647800 words of font info for 379 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,21n,79p,3250b,740s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,21n,79p,3309b,740s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/tex
 live/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2024
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb><c:/texlive/2024/texmf-dis
@@ -1056,99 +1054,97 @@ xmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u73.pfb><c:/texlive/2024/texmf-d
 ist/fonts/type1/public/ipaex-type1/ipxg-r-u74.pfb><c:/texlive/2024/texmf-dist/f
 onts/type1/public/ipaex-type1/ipxg-r-u75.pfb><c:/texlive/2024/texmf-dist/fonts/
 type1/public/ipaex-type1/ipxg-r-u76.pfb><c:/texlive/2024/texmf-dist/fonts/type1
-/public/ipaex-type1/ipxg-r-u77.pfb><c:/texlive/2024/texmf-dist/fonts/type1/publ
-ic/ipaex-type1/ipxg-r-u79.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ip
-aex-type1/ipxg-r-u7a.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-t
-ype1/ipxg-r-u7b.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/
-ipxg-r-u7c.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-
-r-u7d.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u7e
-.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u7f.pfb>
-<c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u80.pfb><c:/t
-exlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u81.pfb><c:/texliv
-e/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u82.pfb><c:/texlive/202
-4/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u84.pfb><c:/texlive/2024/tex
-mf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u88.pfb><c:/texlive/2024/texmf-di
-st/fonts/type1/public/ipaex-type1/ipxg-r-u89.pfb><c:/texlive/2024/texmf-dist/fo
-nts/type1/public/ipaex-type1/ipxg-r-u8a.pfb><c:/texlive/2024/texmf-dist/fonts/t
-ype1/public/ipaex-type1/ipxg-r-u8c.pfb><c:/texlive/2024/texmf-dist/fonts/type1/
-public/ipaex-type1/ipxg-r-u8d.pfb><c:/texlive/2024/texmf-dist/fonts/type1/publi
-c/ipaex-type1/ipxg-r-u8f.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipa
-ex-type1/ipxg-r-u90.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-ty
-pe1/ipxg-r-u91.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/i
-pxg-r-u95.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r
--u96.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u97.
-pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u98.pfb><
-c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u9a.pfb><c:/te
-xlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-uff.pfb><c:/texlive
-/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u30.pfb><c:/texlive/2024
-/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u4e.pfb><c:/texlive/2024/texm
-f-dist/fonts/type1/public/ipaex-type1/ipxm-r-u4f.pfb><c:/texlive/2024/texmf-dis
-t/fonts/type1/public/ipaex-type1/ipxm-r-u50.pfb><c:/texlive/2024/texmf-dist/fon
-ts/type1/public/ipaex-type1/ipxm-r-u51.pfb><c:/texlive/2024/texmf-dist/fonts/ty
-pe1/public/ipaex-type1/ipxm-r-u52.pfb><c:/texlive/2024/texmf-dist/fonts/type1/p
-ublic/ipaex-type1/ipxm-r-u53.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public
-/ipaex-type1/ipxm-r-u54.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipae
-x-type1/ipxm-r-u55.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-typ
-e1/ipxm-r-u56.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ip
-xm-r-u57.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-
-u58.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u59.p
-fb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5b.pfb><c
-:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5c.pfb><c:/tex
-live/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5d.pfb><c:/texlive/
-2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5e.pfb><c:/texlive/2024/
-texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5f.pfb><c:/texlive/2024/texmf
--dist/fonts/type1/public/ipaex-type1/ipxm-r-u60.pfb><c:/texlive/2024/texmf-dist
-/fonts/type1/public/ipaex-type1/ipxm-r-u61.pfb><c:/texlive/2024/texmf-dist/font
-s/type1/public/ipaex-type1/ipxm-r-u62.pfb><c:/texlive/2024/texmf-dist/fonts/typ
-e1/public/ipaex-type1/ipxm-r-u63.pfb><c:/texlive/2024/texmf-dist/fonts/type1/pu
-blic/ipaex-type1/ipxm-r-u65.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/
-ipaex-type1/ipxm-r-u66.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex
--type1/ipxm-r-u67.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type
-1/ipxm-r-u69.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipx
-m-r-u6a.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u
-6b.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u6c.pf
-b><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u6d.pfb><c:
-/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u6e.pfb><c:/texl
-ive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u6f.pfb><c:/texlive/2
-024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u70.pfb><c:/texlive/2024/t
-exmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u71.pfb><c:/texlive/2024/texmf-
-dist/fonts/type1/public/ipaex-type1/ipxm-r-u72.pfb><c:/texlive/2024/texmf-dist/
-fonts/type1/public/ipaex-type1/ipxm-r-u73.pfb><c:/texlive/2024/texmf-dist/fonts
-/type1/public/ipaex-type1/ipxm-r-u74.pfb><c:/texlive/2024/texmf-dist/fonts/type
-1/public/ipaex-type1/ipxm-r-u75.pfb><c:/texlive/2024/texmf-dist/fonts/type1/pub
-lic/ipaex-type1/ipxm-r-u76.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/i
-paex-type1/ipxm-r-u77.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-
-type1/ipxm-r-u78.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1
-/ipxm-r-u79.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm
--r-u7a.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u7
-b.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u7c.pfb
-><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u7d.pfb><c:/
-texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u7f.pfb><c:/texli
-ve/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u80.pfb><c:/texlive/20
-24/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u81.pfb><c:/texlive/2024/te
-xmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u82.pfb><c:/texlive/2024/texmf-d
-ist/fonts/type1/public/ipaex-type1/ipxm-r-u88.pfb><c:/texlive/2024/texmf-dist/f
-onts/type1/public/ipaex-type1/ipxm-r-u89.pfb><c:/texlive/2024/texmf-dist/fonts/
-type1/public/ipaex-type1/ipxm-r-u8a.pfb><c:/texlive/2024/texmf-dist/fonts/type1
-/public/ipaex-type1/ipxm-r-u8b.pfb><c:/texlive/2024/texmf-dist/fonts/type1/publ
-ic/ipaex-type1/ipxm-r-u8c.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ip
-aex-type1/ipxm-r-u8d.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-t
-ype1/ipxm-r-u8e.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/
-ipxm-r-u8f.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-
-r-u90.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u91
-.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u95.pfb>
-<c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u96.pfb><c:/t
-exlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u97.pfb><c:/texliv
-e/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u98.pfb><c:/texlive/202
-4/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u9a.pfb><c:/texlive/2024/tex
-mf-dist/fonts/type1/public/ipaex-type1/ipxm-r-uff.pfb><c:/texlive/2024/texmf-di
-st/fonts/type1/public/amsfonts/symbols/msam10.pfb><c:/texlive/2024/texmf-dist/f
-onts/type1/public/xypic/xyatip10.pfb><c:/texlive/2024/texmf-dist/fonts/type1/pu
-blic/xypic/xybtip10.pfb>
-Output written on Symmetry.pdf (36 pages, 1506819 bytes).
+/public/ipaex-type1/ipxg-r-u79.pfb><c:/texlive/2024/texmf-dist/fonts/type1/publ
+ic/ipaex-type1/ipxg-r-u7a.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ip
+aex-type1/ipxg-r-u7b.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-t
+ype1/ipxg-r-u7c.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/
+ipxg-r-u7d.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-
+r-u7e.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u7f
+.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u80.pfb>
+<c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u81.pfb><c:/t
+exlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u82.pfb><c:/texliv
+e/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u88.pfb><c:/texlive/202
+4/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u89.pfb><c:/texlive/2024/tex
+mf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u8a.pfb><c:/texlive/2024/texmf-di
+st/fonts/type1/public/ipaex-type1/ipxg-r-u8c.pfb><c:/texlive/2024/texmf-dist/fo
+nts/type1/public/ipaex-type1/ipxg-r-u8d.pfb><c:/texlive/2024/texmf-dist/fonts/t
+ype1/public/ipaex-type1/ipxg-r-u8f.pfb><c:/texlive/2024/texmf-dist/fonts/type1/
+public/ipaex-type1/ipxg-r-u90.pfb><c:/texlive/2024/texmf-dist/fonts/type1/publi
+c/ipaex-type1/ipxg-r-u91.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipa
+ex-type1/ipxg-r-u95.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-ty
+pe1/ipxg-r-u96.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/i
+pxg-r-u97.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r
+-u98.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-u9a.
+pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxg-r-uff.pfb><
+c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u30.pfb><c:/te
+xlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u4e.pfb><c:/texlive
+/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u4f.pfb><c:/texlive/2024
+/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u50.pfb><c:/texlive/2024/texm
+f-dist/fonts/type1/public/ipaex-type1/ipxm-r-u51.pfb><c:/texlive/2024/texmf-dis
+t/fonts/type1/public/ipaex-type1/ipxm-r-u52.pfb><c:/texlive/2024/texmf-dist/fon
+ts/type1/public/ipaex-type1/ipxm-r-u53.pfb><c:/texlive/2024/texmf-dist/fonts/ty
+pe1/public/ipaex-type1/ipxm-r-u54.pfb><c:/texlive/2024/texmf-dist/fonts/type1/p
+ublic/ipaex-type1/ipxm-r-u55.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public
+/ipaex-type1/ipxm-r-u56.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipae
+x-type1/ipxm-r-u57.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-typ
+e1/ipxm-r-u58.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ip
+xm-r-u59.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-
+u5b.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5c.p
+fb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5d.pfb><c
+:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5e.pfb><c:/tex
+live/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u5f.pfb><c:/texlive/
+2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u60.pfb><c:/texlive/2024/
+texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u61.pfb><c:/texlive/2024/texmf
+-dist/fonts/type1/public/ipaex-type1/ipxm-r-u62.pfb><c:/texlive/2024/texmf-dist
+/fonts/type1/public/ipaex-type1/ipxm-r-u63.pfb><c:/texlive/2024/texmf-dist/font
+s/type1/public/ipaex-type1/ipxm-r-u65.pfb><c:/texlive/2024/texmf-dist/fonts/typ
+e1/public/ipaex-type1/ipxm-r-u66.pfb><c:/texlive/2024/texmf-dist/fonts/type1/pu
+blic/ipaex-type1/ipxm-r-u67.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/
+ipaex-type1/ipxm-r-u69.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex
+-type1/ipxm-r-u6a.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type
+1/ipxm-r-u6b.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipx
+m-r-u6c.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u
+6d.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u6e.pf
+b><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u6f.pfb><c:
+/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u70.pfb><c:/texl
+ive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u71.pfb><c:/texlive/2
+024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u72.pfb><c:/texlive/2024/t
+exmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u73.pfb><c:/texlive/2024/texmf-
+dist/fonts/type1/public/ipaex-type1/ipxm-r-u74.pfb><c:/texlive/2024/texmf-dist/
+fonts/type1/public/ipaex-type1/ipxm-r-u75.pfb><c:/texlive/2024/texmf-dist/fonts
+/type1/public/ipaex-type1/ipxm-r-u76.pfb><c:/texlive/2024/texmf-dist/fonts/type
+1/public/ipaex-type1/ipxm-r-u77.pfb><c:/texlive/2024/texmf-dist/fonts/type1/pub
+lic/ipaex-type1/ipxm-r-u78.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/i
+paex-type1/ipxm-r-u79.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-
+type1/ipxm-r-u7a.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1
+/ipxm-r-u7b.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm
+-r-u7c.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u7
+d.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u7f.pfb
+><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u80.pfb><c:/
+texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u81.pfb><c:/texli
+ve/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u82.pfb><c:/texlive/20
+24/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u88.pfb><c:/texlive/2024/te
+xmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u89.pfb><c:/texlive/2024/texmf-d
+ist/fonts/type1/public/ipaex-type1/ipxm-r-u8a.pfb><c:/texlive/2024/texmf-dist/f
+onts/type1/public/ipaex-type1/ipxm-r-u8b.pfb><c:/texlive/2024/texmf-dist/fonts/
+type1/public/ipaex-type1/ipxm-r-u8c.pfb><c:/texlive/2024/texmf-dist/fonts/type1
+/public/ipaex-type1/ipxm-r-u8d.pfb><c:/texlive/2024/texmf-dist/fonts/type1/publ
+ic/ipaex-type1/ipxm-r-u8e.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ip
+aex-type1/ipxm-r-u8f.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-t
+ype1/ipxm-r-u90.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/
+ipxm-r-u91.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-
+r-u95.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u96
+.pfb><c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u97.pfb>
+<c:/texlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u98.pfb><c:/t
+exlive/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-u9a.pfb><c:/texliv
+e/2024/texmf-dist/fonts/type1/public/ipaex-type1/ipxm-r-uff.pfb><c:/texlive/202
+4/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb><c:/texlive/2024/te
+xmf-dist/fonts/type1/public/xypic/xyatip10.pfb><c:/texlive/2024/texmf-dist/font
+s/type1/public/xypic/xybtip10.pfb>
+Output written on Symmetry.pdf (36 pages, 1491484 bytes).
 PDF statistics:
- 1401 PDF objects out of 1440 (max. 8388607)
- 962 compressed objects within 10 object streams
- 223 named destinations out of 1000 (max. 500000)
- 285 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1385 PDF objects out of 1440 (max. 8388607)
+ 952 compressed objects within 10 object streams
+ 221 named destinations out of 1000 (max. 500000)
+ 277 words of extra memory for PDF output out of 10000 (max. 10000000)
 

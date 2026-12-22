@@ -1,18 +1,80 @@
-\documentclass[a4paper, 11pt]{report}
-\usepackage[whole]{bxcjkjatype}
-\usepackage{amsmath, amsthm, amssymb, cases}
-\usepackage[all]{xy}
-\def\objectstyle{\displaystyle}
-\usepackage[unicode, bookmarks=false,colorlinks=true]{hyperref}
-% \setminchofont{ipaexm.ttf}
-% \setgothicfont{ipaexg.ttf}
-\usepackage[truedimen,margin=30truemm]{geometry}
+% !TeX program = lualatex
+% 原ノ味フォントを使う場合は latexmk -lualatex Symmetry.tex
+% 従来の latexmk -pdf Symmetry.tex でも組版可能（IPAex）。
+\documentclass[a4paper,10pt]{report}
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{luatexja-fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmainjfont[Scale=0.9246,BoldFont=HaranoAjiMincho-Bold.otf]{HaranoAjiMincho-Regular.otf}
+  \setsansjfont[Scale=0.9246,BoldFont=HaranoAjiGothic-Bold.otf]{HaranoAjiGothic-Regular.otf}
+\else
+  \usepackage[whole,scale=0.9246]{bxcjkjatype}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amsthm,amssymb,cases}
+\ifLuaTeX
+  \usepackage[mathbf=sym]{unicode-math}
+  \setmathfont{Latin Modern Math}
+\fi
+\usepackage{tikz-cd}
+\usepackage[left=19mm,right=19mm,top=23mm,bottom=20mm,
+            headheight=12pt,headsep=19pt,footskip=25pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec,titletoc}
+\definecolor{navy}{HTML}{173C5A}
+\definecolor{slate}{HTML}{4E5A66}
+\ifPDFTeX
+  \PassOptionsToPackage{bookmarks=false}{hyperref}
+\fi
+\usepackage[unicode,colorlinks=true,allcolors=navy]{hyperref}
+\ifLuaTeX
+  \hypersetup{pdftitle={微分方程式系の対称群と保存則},pdfauthor={渡邉 学}}
+  \usepackage{bookmark}
+\fi
 
-\makeatletter
-\renewcommand{\theequation}{\arabic{chapter}.\arabic{section}.\arabic{equation}}
-\@addtoreset{equation}{section}
-\makeatother
-\theoremstyle{definition}
+% 本文と脚注
+\linespread{1.333}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\footnotesep}{3.5mm}
+\setlength{\skip\footins}{14pt plus 4pt minus 2pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+
+% 柱とノンブル（章扉、目次、参考文献も同じ体裁）
+\newcommand{\papername}{微分方程式系の対称群と保存則}
+\newcommand{\runningstyle}{\sffamily\gtfamily\footnotesize\color{slate}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\runningstyle\papername}
+  \fancyhead[R]{\runningstyle\nouppercase{\rightmark}}
+  \fancyfoot[C]{\runningstyle\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}}
+\pagestyle{plain}
+\renewcommand{\chaptermark}[1]{\markboth{}{第\thechapter 章\quad #1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+
+% 見出しと目次
+\renewcommand{\contentsname}{目次}
+\renewcommand{\bibname}{参考文献}
+\newcommand{\headingstyle}{\sffamily\gtfamily\bfseries\color{navy}}
+\titleformat{\chapter}[hang]{\headingstyle\LARGE}{第\thechapter 章}{1em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+\titleformat{\section}{\headingstyle\Large}{\thesection}{0.75em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt minus 3pt}{7pt}
+\titlecontents{chapter}[0pt]{\addvspace{14pt}\headingstyle\large}
+  {第\thecontentslabel 章\quad}{}{\hfill\contentspage}
+\titlecontents{section}[4.7em]{\addvspace{4pt}}
+  {\contentslabel{2.7em}}{}{\quad\color{slate}\titlerule*[0.8em]{.}\quad\contentspage}
+
+% 数式・定理類の番号は原稿どおり章・節ごとに付ける。
+\numberwithin{equation}{section}
+\newtheoremstyle{paper}{9pt plus 2pt minus 2pt}{7pt plus 2pt minus 2pt}
+  {\normalfont}{}{\headingstyle}{}{1em}{}
+\theoremstyle{paper}
 \newtheorem{theorem}{定理}[section]
 \newtheorem*{theorem*}{定理}
 \newtheorem{definition}{定義}[section]
@@ -25,26 +87,31 @@
 \newtheorem*{remark*}{注}
 \newtheorem{example}{例}[section]
 \newtheorem*{example*}{例}
-\renewcommand\proofname{\bf 証明}
-
-\title{微分方程式系の対称群と保存則\\
-Symmetry Groups and Conservation Laws on Differential Equations}
-\author{渡邉\ 学\\
-Manabu WATANABE}
-\date{1993-03-31\thanks{Revised Jan. 15, 2017.}}
-\setcounter{chapter}{0}
-\setcounter{section}{0}
-\setcounter{page}{1}
+\renewcommand{\proofname}{\normalfont\headingstyle 証明}
 
 \begin{document}
-\sffamily
-
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 \hypersetup{pageanchor=false}
-\maketitle
+\begin{titlepage}
+  \centering
+  \vspace*{\stretch{3}}
+  {\headingstyle\huge\papername\par}
+  \vspace{5mm}
+  {\large Symmetry Groups and Conservation Laws on Differential Equations\par}
+  \vspace{9mm}
+  {\color{navy}\rule{26mm}{0.65pt}\par}
+  \vspace{10mm}
+  {\Large 渡邉\quad 学\par}
+  {\large Manabu WATANABE\par}
+  \vspace{15mm}
+  1993-03-31\par
+  {\small\color{slate}Revised Jan. 15, 2017.\par}
+  \vspace*{\stretch{5}}
+\end{titlepage}
 
-\tableofcontents
 \hypersetup{pageanchor=true}
-\newpage
+\tableofcontents
 
 \chapter{序文}
 
@@ -52,7 +119,7 @@ Manabu WATANABE}
 
  変分問題のオイラー・ラグランジュ方程式\footnote{オイラー・ラグランジュ方程式は、ラグラジアンの経路積分を最小化する条件として導かれる（最小作用の原理）。}として表現される微分方程式系には、その保存則と対称群との間に対応関係があることがE.ネーターによって証明された。しかしKdV方程式は、無限個の保存則を持つ一方で１パラメータ対称群は４つしか存在せず、対称群の拡張を考える必要が生じた。この拡張された対称群は、一般化対称群、高階対称群などとよばれる。第２章では、2.1節でそのことを整理し、2.2節から2.5節までで再帰作用素(recursion operator)、保存則、ネーターの定理、変分複体(variational complex)等について説明した後、2.6節でKdV-Burgers方程式について実際に対称群を計算した（定理2.6.1）。
 
- 第３章では、変分問題のオイラー・ラグランジュ方程式として表現される発展方程式系に対し、一般の有限次元ハミルトン系に類似したある構造を構成する。このとき、ハミルトン作用素とよばれる微分作用素が変分問題のポワソン括弧積に対応して決まり、特にこの構造が１つの発展方程式系に対し２つ存在するとき（双ハミルトン系(bi-Hamiltonian)）、２つのハミルトン作用素によって再帰作用素が作られ、無限個の保存則を持つハミルトン系の階層が構成される（レナード・スキーム）。3.1節から3.3節までは、その一般論を整理し、3.4節以降で１次元の具体的な双ハミルトン系を考察する。ここで特に本論文中に定義する「自明な双ハミルトン系」には、レナード・スキームのほかに同じハミルトン作用素で構成される双ハミルトン系はないことが証明された（定理3.4.1）。よってKdV方程式の双ハミルトン系についても同様であろうことが予想される\footnote{なお、本論文の記号等はOlver\cite{Olver4}のものに倣った。}。\\
+ 第３章では、変分問題のオイラー・ラグランジュ方程式として表現される発展方程式系に対し、一般の有限次元ハミルトン系に類似したある構造を構成する。このとき、ハミルトン作用素とよばれる微分作用素が変分問題のポワソン括弧積に対応して決まり、特にこの構造が１つの発展方程式系に対し２つ存在するとき（双ハミルトン系(bi-Hamiltonian)）、２つのハミルトン作用素によって再帰作用素が作られ、無限個の保存則を持つハミルトン系の階層が構成される（レナード・スキーム）。3.1節から3.3節までは、その一般論を整理し、3.4節以降で１次元の具体的な双ハミルトン系を考察する。ここで特に本論文中に定義する「自明な双ハミルトン系」には、レナード・スキームのほかに同じハミルトン作用素で構成される双ハミルトン系はないことが証明された（定理3.4.1）。よってKdV方程式の双ハミルトン系についても同様であろうことが予想される\footnote{なお、本論文の記号等はOlver\cite{Olver4}のものに倣った。}。
 
  つぎに基本事項について整理する。$\mathbf{R^p}\cong \mathbf{X}\ni x=(x_1,\dots,x_p)$をｐ次元の局所座標系をもつ独立変数空間、$\mathbf{R^q}\cong \mathbf{U}\ni u=(u^1,\dots,u^q)$をｑ次元の局所座標系をもつ$x$に従属する変数空間（$u=u(x)$は$C^\infty$級）とする。このとき、$\mathbf{M}\subset \mathbf{X}\times \mathbf{U}$に対して自然な拡張$\mathbf{M}^{(n)}\subset \mathbf{X}\times \mathbf{U}^{(n)}$を考えることができる
 \footnote{$\mathbf{X}\times \mathbf{U}$は$\pi :\mathbf{X}\times \mathbf{U}\longrightarrow \mathbf{X}$という連続写像（射影）を持つベクトルバンドルであり、$\mathbf{X}\times \mathbf{U}$はその全空間(total space)となる。$\mathbf{X}\times \mathbf{U}^{(n)}$はジェット空間とよばれる。全空間は$f:\mathbf{X}\longrightarrow \mathbf{U}$の$C^\infty$級写像全体からなる空間とみることができる。}。$\mathbf{M}^{(n)}$上で定義される写像$\varDelta_v:\mathbf{M}^{(n)}\longrightarrow \mathbf{R}$を微分関数とよび、その族を$\mathcal{A}$とする（$\varDelta_v\in \mathcal{A}\; v=1,\dots,l$）。このとき、微分方程式系は$\varDelta=(\varDelta_1,\dots,\varDelta_l)$として、
@@ -149,8 +216,6 @@ pr^{(n)}v = v + \sum_{\alpha\leq p,\#J\leq n}\phi_\alpha^J(x,u^{(n)})\frac{\part
 \end{align}
 となる。これは変分問題$\mathcal{L}[u]$の停留条件となることがわかる（後述の(2.5.5)を参照）。
 \end{remark*}
-
-\newpage
 
 \chapter{対称群と保存則}
 
@@ -415,11 +480,11 @@ Q[u] - \bar{Q}[u] = 0
 \begin{equation*}
 \langle P, Q\rangle = \int_\Omega P[u]Q[u] dx
 \end{equation*}
-とおくと、これは内積の定義を満たす。また、内積および有界線形作用素$\frak{D}$に対し、
+とおくと、これは内積の定義を満たす。また、内積および有界線形作用素$\mathfrak{D}$に対し、
 \begin{equation*}
-\langle \frak{D}P, Q\rangle = \langle P, \frak{D}^* Q\rangle
+\langle \mathfrak{D}P, Q\rangle = \langle P, \mathfrak{D}^* Q\rangle
 \end{equation*}
-を満たす有界線形作用素$\frak{D}^*$が一意に存在し（リースの表現定理）、これを随伴作用素という。
+を満たす有界線形作用素$\mathfrak{D}^*$が一意に存在し（リースの表現定理）、これを随伴作用素という。
 \end{remark*}
 
  ここで$\mathfrak{D}=\sum_J P_J[u]\mathcal{D}_J(=\mathcal{D}_P)\, (P_J\in \mathcal{A})$とするとき（フレシェ微分）、部分積分およびガウスの発散定理より、
@@ -539,17 +604,22 @@ pr^{(n)}v_Q(L[u]) = \mathfrak{Div} \bar{B}[u]\qquad \bar{B}_i[u] = B_i[u] - L[u]
 \end{equation*}
 と定義する。ここで$u$をある切断に制限すると、$\mathcal{D}$は$\mathbf{X}$上の微分形式に対する外微分と同じである。定義より$\mathcal{D}^2 \omega=0$となる。完全ｒ次微分形式の全空間は$\mathbf{\Lambda}_r$と表す。
 
- $\mathbf{M}\subset \mathbf{X}\times \mathbf{U}$において、空間$\mathbf{M}_\mathbf{U}=\{ u;(x,u)\in \mathbf{M} \}$が凸集合(star shape)\footnote{$\bar{x}\in \mathbf{X}$が存在し、$\forall x\in \mathbf{X}$と$t\in [0,1]$に対して$tx+(1-t)\bar{x}\in \mathbf{X}$であるとき、空間$\mathbf{X}$は凸集合であるという。つまり凸集合であることは、ある一つの点が任意の点から「見える」ことと同値となる。}になるとき、$\mathbf{M}$は垂直凸集合(vartical star shape)であるという。$\mathbf{M}$が垂直凸集合であり、かつ$\Omega=\{ x;(x,0)\in \mathbf{M} \}$が凸集合であるとき、$\mathbf{M}$は完全凸集合(totally star shape)であるという。
+ $\mathbf{M}\subset \mathbf{X}\times \mathbf{U}$において、空間$\mathbf{M}_{\mathbf{U}}=\{ u;(x,u)\in \mathbf{M} \}$が凸集合(star shape)\footnote{$\bar{x}\in \mathbf{X}$が存在し、$\forall x\in \mathbf{X}$と$t\in [0,1]$に対して$tx+(1-t)\bar{x}\in \mathbf{X}$であるとき、空間$\mathbf{X}$は凸集合であるという。つまり凸集合であることは、ある一つの点が任意の点から「見える」ことと同値となる。}になるとき、$\mathbf{M}$は垂直凸集合(vartical star shape)であるという。$\mathbf{M}$が垂直凸集合であり、かつ$\Omega=\{ x;(x,0)\in \mathbf{M} \}$が凸集合であるとき、$\mathbf{M}$は完全凸集合(totally star shape)であるという。
 
  ここでドラーム複体に対するポワンカレの補題\footnote{ポワンカレの補題とは、任意次数の微分形式$\omega$に対し外微分を二回取るとゼロになる、つまり$d(d\omega )=0$が成立することをいう。またこれは、ｒ次微分形式$\omega$について$d\omega =0$が成立するとき、$d\zeta =\omega$を満たすｒー１次形式$\zeta$が存在するとも言い換えられる。}と似たつぎの結果を得ることができる。
 
 \begin{lemma}
  $\mathbf{M}$が完全凸集合であるとき、$\mathbf{M}$上で定義された形式について、$\mathcal{D}$-複体
-\begin{align*}
-\xymatrix{
-0 \ar[r] &{\mathbf{R}} \ar[r] &{\mathbf{\Lambda}_0} \ar[r]^{\mathcal{D}} &{\mathbf{\Lambda}_1} \ar[r]^{\mathcal{D}} &{\cdots \mathbf{\Lambda}_{p-1}} \ar[r]^{\mathcal{D}} &{\mathbf{\Lambda}_p}
-}
-\end{align*}
+\[
+\begin{tikzcd}[column sep=2.8em]
+  0 \arrow[r]
+  & {\mathbf{R}} \arrow[r]
+  & {\mathbf{\Lambda}_0} \arrow[r,"{\mathcal{D}}"]
+  & {\mathbf{\Lambda}_1} \arrow[r,"{\mathcal{D}}"]
+  & {\cdots \mathbf{\Lambda}_{p-1}} \arrow[r,"{\mathcal{D}}"]
+  & {\mathbf{\Lambda}_p}
+\end{tikzcd}
+\]
 は完全(exact)である。つまり、$\forall \omega\in \mathbf{\Lambda}_r\; (0\leq r\leq p)$に対して$\mathcal{D}\omega=0$が成立するとき、その限りにおいて$\omega=\mathcal{D}\zeta$なる$\zeta\in \mathbf{\Lambda}_{r-1}$が存在する。また、$\forall \omega\in \mathbf{\Lambda}_0(=\mathcal{A})$において$\mathcal{D}\omega=0$であるならば、$\omega$は定数関数である。
 \end{lemma}
 
@@ -575,11 +645,14 @@ pr^{(n)}v_Q(L[u]) = \mathfrak{Div} \bar{B}[u]\qquad \bar{B}_i[u] = B_i[u] - L[u]
 
 \begin{lemma}
  $\mathbf{M}$が垂直凸集合であるとき、$\mathbf{M}$上で定義された形式について、
-\begin{align*}
-\xymatrix{
-\mathbf{\Lambda}^0 \ar[r]^{\hat{d}} &\mathbf{\Lambda}^1 \ar[r]^{\hat{d}} &\mathbf{\Lambda}^2 \ar[r]^{\hat{d}} &{\cdots}
-}
-\end{align*}
+\[
+\begin{tikzcd}[column sep=2.8em]
+  \mathbf{\Lambda}^0 \arrow[r,"{\hat{d}}"]
+  & \mathbf{\Lambda}^1 \arrow[r,"{\hat{d}}"]
+  & \mathbf{\Lambda}^2 \arrow[r,"{\hat{d}}"]
+  & {\cdots}
+\end{tikzcd}
+\]
 は完全である（証明はポワンカレの補題と同様、ホモトピー作用素の構成による。）。
 \end{lemma}
 
@@ -679,11 +752,14 @@ pr^{(n)}v_Q(L[u]) = \mathfrak{Div} \bar{B}[u]\qquad \bar{B}_i[u] = B_i[u] - L[u]
 \delta \omega = \int_\Omega (\hat{d} \hat{\omega})dx
 \end{equation*}
 と定義し、これを$\omega$の変分微分(variational derivative)という。明らかに$\delta^2 \omega=0$であり、
-\begin{align*}
-\xymatrix{
-\mathbf{\Lambda}^{0*} \ar[r]^{\delta} &\mathbf{\Lambda}^{1*} \ar[r]^{\delta} &\mathbf{\Lambda}^{2*} \ar[r]^{\delta} &{\cdots}
-}
-\end{align*}
+\[
+\begin{tikzcd}[column sep=2.8em]
+  \mathbf{\Lambda}^{0*} \arrow[r,"{\delta}"]
+  & \mathbf{\Lambda}^{1*} \arrow[r,"{\delta}"]
+  & \mathbf{\Lambda}^{2*} \arrow[r,"{\delta}"]
+  & {\cdots}
+\end{tikzcd}
+\]
 は完全系列である。ここで$\mathbf{\Lambda}^{0*}$において、
 \begin{align}
 \delta \int_\Omega L[u]dx &= \int_\Omega \{ \hat{d}L \} dx = \int_\Omega \{ \sum _{\alpha,J} \frac{\partial L}{\partial u^\alpha_J} du^\alpha_J \} dx \nonumber\\
@@ -703,11 +779,17 @@ pr^{(n)}v_Q(L[u]) = \mathfrak{Div} \bar{B}[u]\qquad \bar{B}_i[u] = B_i[u] - L[u]
 
 \begin{theorem}
  $\mathbf{M}$が完全凸集合であるとき、$\mathbf{M}$上の形式について、
-\begin{align*}
-\xymatrix{
-0 \ar[r] &{\mathbf{R}} \ar[r] &{\mathbf{\Lambda}_0} \ar[r]^{\mathcal{D}} &{\cdots \mathbf{\Lambda}_{p-1}} \ar[r]^{\mathcal{D}} &{\mathbf{\Lambda}_p} \ar[r]^{\mathcal{E}} &{\mathbf{\Lambda}^{1*}} \ar[r]^{\delta} &{\cdots}
-}
-\end{align*}
+\[
+\begin{tikzcd}[column sep=2.8em]
+  0 \arrow[r]
+  & {\mathbf{R}} \arrow[r]
+  & {\mathbf{\Lambda}_0} \arrow[r,"{\mathcal{D}}"]
+  & {\cdots \mathbf{\Lambda}_{p-1}} \arrow[r,"{\mathcal{D}}"]
+  & {\mathbf{\Lambda}_p} \arrow[r,"{\mathcal{E}}"]
+  & {\mathbf{\Lambda}^{1*}} \arrow[r,"{\delta}"]
+  & {\cdots}
+\end{tikzcd}
+\]
 は完全系列である。
 \end{theorem}
 
@@ -788,7 +870,7 @@ Q = Q(x, t, u, u_x, u_{xx}, \dots , u_n)
 \begin{equation}
 \mathcal{D}_tQ + u_xQ + u\mathcal{D}_xQ + \mathcal{D}_{x}^3Q  = 0  %---(2.6.3)
 \end{equation}
-を満たすように$Q$を選べば、(2.6.2)は対称群となる。\\
+を満たすように$Q$を選べば、(2.6.2)は対称群となる。
 
  ここでは、KdV-Burgers方程式とよばれる発展方程式
 \begin{equation}
@@ -869,8 +951,6 @@ v_a &= 2t\frac{\partial}{\partial x} + \frac{\partial}{\partial u} \qquad &\text
 となり、$a=0$でない限り、$\mathcal{R}$は再帰的作用素とはならない。また(2.6.4)は、ある変分問題のオイラー・ラグランジュ方程式として表すことはできないので、第３節以降のプロセスをKdV-Burgers方程式に対して適用することはできない。
 \end{remark}
 
-\newpage
-
 \chapter{発展方程式のハミルトン系}
 
 \section{ポワソン括弧積とハミルトン作用素}
@@ -938,13 +1018,13 @@ u_t = \mathfrak{D}\mathcal{E}(H) \qquad (H\in \mathcal{A})  %---(3.1.2)
 \end{equation*}
 として一般性を失わないので、この$prv_{\mathfrak{D}\mathcal{E}(Q)}$をこのポワソン括弧積に対するベクトル場（一般にハミルトンベクトル場とよばれる）と考えることができ、
 \begin{equation*}
-\hat{v}_\mathcal{Q} = v_{\mathfrak{D}\mathcal{E}(Q)}
+\hat{v}_{\mathcal{Q}} = v_{\mathfrak{D}\mathcal{E}(Q)}
 \end{equation*}
 とおく\footnote{一般の有限次元ハミルトン系のアナロジーとして考える。}。
 
  また、このベクトル場の作用素$\mathfrak{D}=\sum_{\alpha ,\beta ,J}P_{\alpha\beta}^J[u]\mathcal{D}_J$に対する作用を
 \begin{equation*}
-pr\hat{v}_\mathcal{Q}(\mathfrak{D}) = \sum_{\alpha ,\beta ,J}prv_{\mathfrak{D}\mathcal{E}(Q)}(P_{\alpha\beta}^J[u])\mathcal{D}_J
+pr\hat{v}_{\mathcal{Q}}(\mathfrak{D}) = \sum_{\alpha ,\beta ,J}prv_{\mathfrak{D}\mathcal{E}(Q)}(P_{\alpha\beta}^J[u])\mathcal{D}_J
 \end{equation*}
 と、係数にのみ作用するものとして定義する。ここで
 \begin{equation*}
@@ -954,7 +1034,7 @@ prv_Q(\mathfrak{D}P) = prv_Q(\mathfrak{D}) P + \mathfrak{D} [prv_Q(P)]
 
  つぎに$(ii)$のヤコビ恒等式(Jacobi identity)を考える。上述の汎関数$\mathcal{P}$に対し、$\delta\mathcal{P}=\mathcal{E}(P)$を便宜的に$P$で表す（$\mathcal{Q}$、$\mathcal{R}$についても同様）。このとき、
 \begin{align*}
-\{ \{ \mathcal{P}, \mathcal{Q} \}, \mathcal{R} \} &= pr\hat{v}_\mathcal{R}(\int_\Omega P\mathfrak{D}Qdx)\\
+\{ \{ \mathcal{P}, \mathcal{Q} \}, \mathcal{R} \} &= pr\hat{v}_{\mathcal{R}}(\int_\Omega P\mathfrak{D}Qdx)\\
 &= \int_\Omega \{ prv_{\mathfrak{D}R}(P)\cdot\mathfrak{D}Q + P\cdot prv_{\mathfrak{D}R}(\mathfrak{D}) Q + P\cdot \mathfrak{D}[prv_{\mathfrak{D}R}(Q)] \} dx\\
 &= \int_\Omega \{ \mathcal{D}_P(\mathfrak{D}R)\cdot\mathfrak{D}Q + P\cdot prv_{\mathfrak{D}R}(\mathfrak{D}) Q - \mathfrak{D}P\cdot \mathcal{D}_Q(\mathfrak{D}R) \} dx
 \end{align*}
@@ -1042,7 +1122,7 @@ prv_{\mathfrak{D}\theta}(\Theta ) = 0  %---(3.1.9)
 \end{equation*}
 に対して、
 \begin{equation*}
-\{ \mathcal{C}, \mathcal{H} \} = pr\hat{v}_\mathcal{H}(\mathcal{C}) = 0 \qquad (\forall u,x) %---(3.1.11)
+\{ \mathcal{C}, \mathcal{H} \} = pr\hat{v}_{\mathcal{H}}(\mathcal{C}) = 0 \qquad (\forall u,x) %---(3.1.11)
 \end{equation*}
 が成立する。よって、つぎの命題が成立する。
 \begin{proposition}
@@ -1061,10 +1141,10 @@ u_t = \mathfrak{D}\delta\mathcal{H} = \mathfrak{D}\mathcal{E}(C)
 
  また、ハミルトンベクトル場に対し、ヤコビ恒等式より下式が成立する。
 \begin{equation}
-\hat{v}_{\{ \mathcal{P}, \mathcal{Q} \} } = -[\hat{v}_\mathcal{P}, \hat{v}_\mathcal{Q}]  %---(3.1.13)
+\hat{v}_{\{ \mathcal{P}, \mathcal{Q} \} } = -[\hat{v}_{\mathcal{P}}, \hat{v}_{\mathcal{Q}}]  %---(3.1.13)
 \end{equation}
 
- （補足）\\
+\paragraph*{（補足）}
  
  3.1節では変分問題のポワソン括弧積と、それに対応するハミルトン作用素、およびハミルトン発展方程式系を定義したが、一般の有限次元ハミルトン系は$\mathbf{M}$上の微分関数$P[u],Q[u]\in\mathcal{A}$について定義される。$\forall P,Q\in\mathcal{A}$に対し、ポワソン括弧積$\{ P, Q \}$は歪対称性及びヤコビ恒等式を満たす。
 
@@ -1103,7 +1183,7 @@ A = (a_{ij}|_x) = (\{x_i, x_j\}|_x) = (\{dx_i|_x, dx_j|_x \}) \qquad (1\le i, j\
  ここで、以下に示すダルブーの定理(Darboux's Theorem)が成立する。
 
 \begin{theorem}
- 多様体$\mathbf{M}$がシンプレクティック構造を持つとき、$\mathbf{M}$の任意の点の近傍で、座標系$x=(q_1,\dots,q_m,p_1,\dots,p_m)$で、
+ 多様体$\mathbf{M}$がシンプレクティック構造を持つとき、$\mathbf{M}$の任意の点の近傍で、座標系$x=(q_1,\dots,q_m,\allowbreak p_1,\dots,p_m)$で、
 \begin{equation}
 \{ q_i, p_j \} = \delta_{ij}, \qquad \{ q_i, q_j \} = 0 = \{ p_i, p_j \} \qquad (2m=n)  %---(3.1.16)
 \end{equation}
@@ -1309,7 +1389,7 @@ K_n[u] = \mathcal{R}K_{n-1}[u] \qquad (n=1,2,\dots)
 \begin{align}
 (i  &)\, u_t = K_n[u] = \mathfrak{D}\delta\mathcal{H}_n = \mathfrak{E}\delta\mathcal{H}_{n-1}\\  %---(3.3.6)
 (ii &)\, [v_{K_n},v_{K_m}] = 0\\  %---(3.3.7)
-(iii&)\, \{ \mathcal{H}_n,\mathcal{H}_m \}_\mathfrak{D} = 0 = \{ \mathcal{H}_n,\mathcal{H}_m \}_\mathfrak{E} \qquad (\forall m,n)  %---(3.3.8)
+(iii&)\, \{ \mathcal{H}_n,\mathcal{H}_m \}_{\mathfrak{D}} = 0 = \{ \mathcal{H}_n,\mathcal{H}_m \}_{\mathfrak{E}} \qquad (\forall m,n)  %---(3.3.8)
 \end{align}
  また、(3.1.11)および(3.1.12)から、微分方程式系(3.3.6)には無限個の保存則が存在する。また3.3.7より、$K_n$は対称群の特性の階層である。
 \end{theorem}
@@ -1317,12 +1397,12 @@ K_n[u] = \mathcal{R}K_{n-1}[u] \qquad (n=1,2,\dots)
 \begin{proof}
  補題3.3.2より、$(i)$は明らか。また(3.1.13)より$(ii)$と$(iii)$は同値であるので、$(iii)$を示せばよい。
 \begin{equation*}
-\{ \mathcal{H}_n,\mathcal{H}_m\}_\mathfrak{D} = prv_{K_m}(\mathcal{H}_n),\qquad \{ \mathcal{H}_n,\mathcal{H}_m\}_\mathfrak{E} = prv_{K_{m+1}}(\mathcal{H}_n)
+\{ \mathcal{H}_n,\mathcal{H}_m\}_{\mathfrak{D}} = prv_{K_m}(\mathcal{H}_n),\qquad \{ \mathcal{H}_n,\mathcal{H}_m\}_{\mathfrak{E}} = prv_{K_{m+1}}(\mathcal{H}_n)
 \end{equation*}
-であるから$\{\mathcal{H}_n,\mathcal{H}_m\}_\mathfrak{D}=\{\mathcal{H}_n,\mathcal{H}_{m-1}\}_\mathfrak{E}$が成立し、$n<m$であるとき、
+であるから$\{\mathcal{H}_n,\mathcal{H}_m\}_{\mathfrak{D}}=\{\mathcal{H}_n,\mathcal{H}_{m-1}\}_{\mathfrak{E}}$が成立し、$n<m$であるとき、
 \begin{align*}
-\{\mathcal{H}_n,\mathcal{H}_m\}_\mathfrak{D}&=\{\mathcal{H}_n,\mathcal{H}_{m-1}\}_\mathfrak{E}=\{\mathcal{H}_{n+1},\mathcal{H}_{m-1}\}_\mathfrak{D}\\
-&=\{\mathcal{H}_{n+1},\mathcal{H}_{m-1}\}_\mathfrak{E}=\cdots=\{\mathcal{H}_k,\mathcal{H}_k\}_{\cdot}=0
+\{\mathcal{H}_n,\mathcal{H}_m\}_{\mathfrak{D}}&=\{\mathcal{H}_n,\mathcal{H}_{m-1}\}_{\mathfrak{E}}=\{\mathcal{H}_{n+1},\mathcal{H}_{m-1}\}_{\mathfrak{D}}\\
+&=\{\mathcal{H}_{n+1},\mathcal{H}_{m-1}\}_{\mathfrak{E}}=\cdots=\{\mathcal{H}_k,\mathcal{H}_k\}_{\cdot}=0
 \end{align*}
 となる（最後の括弧積は、$m-n$が偶数のときは$\mathfrak{D}$、奇数のときは$\mathfrak{E}$の括弧積）。
 \end{proof}
@@ -1331,16 +1411,16 @@ K_n[u] = \mathcal{R}K_{n-1}[u] \qquad (n=1,2,\dots)
 \begin{equation*}
 u_t = K[u] = \mathfrak{D}\delta\mathcal{H}
 \end{equation*}
-に対して、$H=\delta\mathcal{H}, \, P=\delta\mathcal{P}, \, Q=\delta\mathcal{Q}$とすると、$\mathfrak{D}$が交代随伴作用素であることから$pr\hat{v}_\mathcal{H}(\mathfrak{D})$もまた交代随伴作用素となり、
+に対して、$H=\delta\mathcal{H}, \, P=\delta\mathcal{P}, \, Q=\delta\mathcal{Q}$とすると、$\mathfrak{D}$が交代随伴作用素であることから$pr\hat{v}_{\mathcal{H}}(\mathfrak{D})$もまた交代随伴作用素となり、
 \begin{align*}
-\int_\Omega [P\cdot pr\hat{v}_\mathcal{H}(\mathfrak{D})\cdot Q]dx &= \int_\Omega [P\cdot pr\hat{v}_\mathcal{Q}(\mathfrak{D})\cdot H - Q\cdot pr\hat{v}_\mathcal{P}(\mathfrak{D})\cdot H]dx\\
-&= \int_\Omega [P\cdot (pr\hat{v}_\mathcal{Q}(K)-\mathfrak{D}pr\hat{v}_\mathcal{Q}(H))\\
-&- Q\cdot (pr\hat{v}_\mathcal{P}(K)-\mathfrak{D}pr\hat{v}_\mathcal{P}(H))]dx\\
+\int_\Omega [P\cdot pr\hat{v}_{\mathcal{H}}(\mathfrak{D})\cdot Q]dx &= \int_\Omega [P\cdot pr\hat{v}_{\mathcal{Q}}(\mathfrak{D})\cdot H - Q\cdot pr\hat{v}_{\mathcal{P}}(\mathfrak{D})\cdot H]dx\\
+&= \int_\Omega [P\cdot (pr\hat{v}_{\mathcal{Q}}(K)-\mathfrak{D}pr\hat{v}_{\mathcal{Q}}(H))\\
+&- Q\cdot (pr\hat{v}_{\mathcal{P}}(K)-\mathfrak{D}pr\hat{v}_{\mathcal{P}}(H))]dx\\
 &= \int_\Omega [P\cdot (\mathcal{D}_K\mathfrak{D}+\mathfrak{D}\mathcal{D}_{K}^*)Q]dx
 \end{align*}
 となる。よって、補題3.1.1により、
 \begin{equation}
-pr\hat{v}_\mathcal{H}(\mathfrak{D}) = prv_K(\mathfrak{D}) = \mathcal{D}_K\mathfrak{D}+\mathfrak{D}\mathcal{D}_{K}^*  %---(3.3.9)
+pr\hat{v}_{\mathcal{H}}(\mathfrak{D}) = prv_K(\mathfrak{D}) = \mathcal{D}_K\mathfrak{D}+\mathfrak{D}\mathcal{D}_{K}^*  %---(3.3.9)
 \end{equation}
 が成立する。よって、双ハミルトン系(3.3.5)に対し$\mathcal{R}=\mathfrak{E}\mathfrak{D}^{-1}$がうまく作用素の形で定義できたとき、
 \begin{align*}
@@ -1354,12 +1434,18 @@ prv_{K_1}(\mathcal{R}) &= prv_{K_1}(\mathfrak{E})\mathfrak{D}^{-1}-\mathfrak{E}\
 &= \mathcal{R}(\mathcal{D}_t-\mathcal{D}_K)
 \end{align*}
 が成立するから、定理2.2.1より$\mathcal{R}$は微分方程式系(3.3.5)に対する再帰作用素である。このような再帰作用素を通じた微分関数の階層を図式化すると、以下のようになる。
-\begin{align*}
-\xymatrix{
-{\delta \mathcal{H}_0} \ar[r]^{\mathcal{R}} \ar[d]_{\mathfrak{E}} & {\delta \mathcal{H}_1} \ar[r]^{\mathcal{R}} \ar[d]_{\mathfrak{E}} & {\delta \mathcal{H}_2} \ar[r]^{\mathcal{R}} \ar[d]_{\mathfrak{E}} & {\delta \mathcal{H}_3} \dots\\
-K_1[u] \ar[r]^{\mathcal{R}^{-1}} \ar[ur]^{\mathfrak{D}^{-1}} & K_2[u] \ar[r]^{\mathcal{R}^{-1}} \ar[ur]^{\mathfrak{D}^{-1}} & K_3[u] \ar[r]^{\mathcal{R}^{-1}} \ar[ur]^{\mathfrak{D}^{-1}} & K_4[u] \dots
-}
-\end{align*}
+\[
+\begin{tikzcd}[column sep=4em, row sep=3em]
+  {\delta \mathcal{H}_0} \arrow[r,"{\mathcal{R}}"] \arrow[d,"\mathfrak{E}"']
+  &  {\delta \mathcal{H}_1} \arrow[r,"{\mathcal{R}}"] \arrow[d,"\mathfrak{E}"']
+  &  {\delta \mathcal{H}_2} \arrow[r,"{\mathcal{R}}"] \arrow[d,"\mathfrak{E}"']
+  &  {\delta \mathcal{H}_3} \dots\\
+K_1[u] \arrow[r,"{\mathcal{R}^{-1}}"] \arrow[ur,"{\mathfrak{D}^{-1}}" description]
+  &  K_2[u] \arrow[r,"{\mathcal{R}^{-1}}"] \arrow[ur,"{\mathfrak{D}^{-1}}" description]
+  &  K_3[u] \arrow[r,"{\mathcal{R}^{-1}}"] \arrow[ur,"{\mathfrak{D}^{-1}}" description]
+  &  K_4[u] \dots
+\end{tikzcd}
+\]
 
 \section{自明な双ハミルトン系}
 
@@ -1562,36 +1648,35 @@ E[u] = c_2K_0[u]+c_3K_1[u]+c_4K_2[u]
  一般の$L[u]=\mathcal{D}_x\mathcal{E}(H_0)$についても同様となるのではないかということが予想され、このことを証明するためには数学的帰納法によらなければならないのだが、$K_n$の形を一般的に表すことができないことから困難が生じ、3.4節の場合のようにうまく決定することができない。
 \end{remark*}
 
-\newpage
-
 \begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{\bibname}
+\setlength{\itemsep}{7pt}
 \bibitem{Carillo} C. F. Carillo, B. Fuckssteiner,
-''Non Commutable Symmetries and New Solutions of The Harry Dym Equation'' Nonlinear Evolution Equation: Integrability and Special Methods, Manchester Univ. Press, 1990, 351-365.
+``Non Commutable Symmetries and New Solutions of The Harry Dym Equation'' Nonlinear Evolution Equation: Integrability and Special Methods, Manchester Univ. Press, 1990, 351-365.
 \bibitem{Dickey} L. A. Dickey,
-''Soliton Equations and Hamiltonian Systems'' Adv. Series in Math. Phys. 26, World Scientific, 1991.
+``Soliton Equations and Hamiltonian Systems'' Adv. Series in Math. Phys. 26, World Scientific, 1991.
 \bibitem{Gel'fand1} I. M. Gel'fand, I. Ya. Dorfman,
-''Hamiltonian Operators and Algebraic Structures Related to Them'' Func. Anal. Appl. 13, 1979.
+``Hamiltonian Operators and Algebraic Structures Related to Them'' Func. Anal. Appl. 13, 1979.
 \bibitem{Gel'fand2} I. M. Gel'fand, I. Ya. Dorfman,
-''The Schouten Bracket and Hamiltonian Operators'' Func. Anal. Appl. 14, 1979, 71-74.
+``The Schouten Bracket and Hamiltonian Operators'' Func. Anal. Appl. 14, 1979, 71-74.
 \bibitem{Magri} F. Magri,
-''A Simple Model of the Integrable Hamiltonian Equation'' J. Math. Phys. 19, 1978, 1156-1162.
+``A Simple Model of the Integrable Hamiltonian Equation'' J. Math. Phys. 19, 1978, 1156-1162.
 \bibitem{Naumkin} P. I. Naumkin, I. A. Shishmarev,
-''The Step-Decay Ploblem for The Korteweg-deVries-Burgers Equation'' Func. Anal. Ego Phil. 25-1, 1991, 21-32.
+``The Step-Decay Ploblem for The Korteweg-deVries-Burgers Equation'' Func. Anal. Ego Phil. 25-1, 1991, 21-32.
 \bibitem{Olver1} P. J. Olver,
-''Evolution Equation Possessing Infinitely Many Symmetries'' J. Math. Phys. 18, 1977, 1212-1215.
+``Evolution Equation Possessing Infinitely Many Symmetries'' J. Math. Phys. 18, 1977, 1212-1215.
 \bibitem{Olver2} P. J. Olver,
-''On the Hamiltonian Structure of Evolution Equations'' Math. Proc. Camb. Phil. Soc. 88, 1980, 71-88.
+``On the Hamiltonian Structure of Evolution Equations'' Math. Proc. Camb. Phil. Soc. 88, 1980, 71-88.
 \bibitem{Olver3} P. J. Olver,
-''A Nonlinear Hamiltonian Structure for the Euler Equations'' J. Math. Anal. Appl. 89, 1982, 233-250.
+``A Nonlinear Hamiltonian Structure for the Euler Equations'' J. Math. Anal. Appl. 89, 1982, 233-250.
 \bibitem{Olver4} P. J. Olver,
-''Application of Lie Groups to Differential Equations'' GTM Vol. 107, Springer-Verlag, 1986.
+``Application of Lie Groups to Differential Equations'' GTM Vol. 107, Springer-Verlag, 1986.
 \bibitem{Olver5} P. J. Olver,
-''Darboux Theorem for Hamiltonian Differential Operators'' J. Diff. Eq. 71, 1988, 10-33.
+``Darboux Theorem for Hamiltonian Differential Operators'' J. Diff. Eq. 71, 1988, 10-33.
 \bibitem{Tanaka} 田中\ 俊一, 伊達\ 悦郎,
-''KdV方程式\ 非線形数理物理入門'' 紀伊國屋書店, 1979.
+``KdV方程式\ 非線形数理物理入門'' 紀伊國屋書店, 1979.
 \bibitem{Omori} 大森\ 英樹,
-''数学のなかの物理学\ 幾何学的量子化に向かって'' 東京大学出版会, 2004.
+``数学のなかの物理学\ 幾何学的量子化に向かって'' 東京大学出版会, 2004.
 \end{thebibliography}
 
-\rmfamily
 \end{document}
